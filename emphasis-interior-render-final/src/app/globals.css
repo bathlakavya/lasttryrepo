@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #111110;
+  --bg-deep: #0b0b0a;
+  --bg-soft: #1a1917;
+  --fg: #f4efe6;
+  --fg-muted: #c7bfb2;
+  --fg-dim: #8e877c;
+  --gold: #c8a96e;
+  --line: rgba(244, 239, 230, 0.12);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--fg);
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  overflow-x: hidden;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+::selection {
+  background: rgba(200, 169, 110, 0.28);
+  color: #f4efe6;
+}
+
+/* Custom architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0b0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a352e;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c8a96e;
+}
+
+/* Focus visibility for keyboard navigation */
+:focus-visible {
+  outline: 1px solid #c8a96e;
+  outline-offset: 3px;
+}
+
+/* Architectural hairline utility */
+.arch-line {
+  height: 1px;
+  background-color: rgba(244, 239, 230, 0.12);
+}
+
+.arch-line-gold {
+  height: 1px;
+  background-color: rgba(200, 169, 110, 0.45);
+}
+
+/* Hide default cursor only when custom cursor is active on desktop pointers */
+@media (pointer: fine) and (min-width: 1024px) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
